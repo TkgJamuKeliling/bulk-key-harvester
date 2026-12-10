@@ -2,7 +2,7 @@
 
 # AI gateway account registrar
 
-Creates free accounts on **Token Harbor**, **Cloudflare**, and **BazaarLink** and saves their
+Creates free accounts on **Token Harbor**, **Cloudflare**, **BazaarLink**, and **Yeta** and saves their
 API keys to text files.
 
 ![Token Harbor registrar running in a terminal](snapshot.jpeg)
@@ -24,8 +24,8 @@ run sets itself up once (about a minute) and every later run starts straight awa
 
 It then asks a few simple questions:
 
-1. **Which providers** - tick one, two, or all three. They run at the same time, each writing its
-   own file.
+1. **Which providers** - tick one, two, three, or all four. They run at the same time, each writing
+   its own file.
 2. **Which browser** to use - pick one from the list it found.
 3. **How many accounts** to create.
 4. **Where to save the keys** - a folder window opens, so you just pick one.
@@ -43,6 +43,7 @@ Each provider writes its own file in the folder you picked:
 | Token Harbor | `API-Keys-TokenHarbor.txt` | `email\|API key` |
 | Cloudflare | `API-Keys-CloudFlare.txt` | `email\|API key\|account id` |
 | BazaarLink | `API-Keys-BazaarLink.txt` | `email\|API key` |
+| Yeta | `API-Keys-Yeta.txt` | `email\|API key` |
 
 Everything before the first `|` is the throwaway email that was used. After it comes the API key.
 Keep the files safe - the key is the only thing you need afterwards.
@@ -52,8 +53,8 @@ paste the whole block into 9router's **Bulk Add** field. It pulls the key out of
 
 ## What it does for you
 
-- **Three providers at once.** Pick one, two, or all three. They work side by side, each in its own
-  file.
+- **Four providers at once.** Pick one, two, three, or all four. They work side by side, each in its
+  own file.
 - **Runs on its own.** You do not sit and watch it. It keeps going until it has made exactly the
   number of accounts you asked for.
 - **Gets past the limit on its own.** Each service only allows a few new accounts per network per
