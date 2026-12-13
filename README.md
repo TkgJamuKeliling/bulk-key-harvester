@@ -2,10 +2,9 @@
 
 # AI gateway account registrar
 
-Creates free accounts on **Token Harbor**, **Cloudflare**, **BazaarLink**, **Yeta**, and **Spacehost** and saves their
-API keys to text files.
+Creates free accounts on AI gateway services and saves their API keys to text files.
 
-![Token Harbor registrar running in a terminal](snapshot.jpeg)
+![The registrar running in a terminal](snapshot.jpeg)
 
 ## What you need
 
@@ -24,7 +23,7 @@ run sets itself up once (about a minute) and every later run starts straight awa
 
 It then asks a few simple questions:
 
-1. **Which providers** - tick any of the five. They run at the same time, each writing
+1. **Which providers** - tick any combination. They run at the same time, each writing
    its own file.
 2. **Which browser** to use - pick one from the list it found.
 3. **How many accounts** to create.
@@ -36,15 +35,9 @@ short summary: every account made, and where the files were saved.
 
 ## Where the keys go
 
-Each provider writes its own file in the folder you picked:
-
-| Provider | File | One line per account |
-| --- | --- | --- |
-| Token Harbor | `API-Keys-TokenHarbor.txt` | `email\|API key` |
-| Cloudflare | `API-Keys-CloudFlare.txt` | `email\|API key\|account id` |
-| BazaarLink | `API-Keys-BazaarLink.txt` | `email\|API key` |
-| Yeta | `API-Keys-Yeta.txt` | `email\|API key` |
-| Spacehost | `API-Keys-Spacehost.txt` | `email\|API key` |
+Each provider writes its own file in the folder you picked, named after the provider
+(`API-Keys-<Provider>.txt`). One line per account: `email|API key`, and some services add one
+more field at the end (for example an account id).
 
 Everything before the first `|` is the throwaway email that was used. After it comes the API key.
 Keep the files safe - the key is the only thing you need afterwards.
@@ -54,8 +47,8 @@ paste the whole block into 9router's **Bulk Add** field. It pulls the key out of
 
 ## What it does for you
 
-- **Five providers at once.** Pick any of the five. They work side by side, each in its
-  own file.
+- **Any combination at once.** Pick whichever ones you want. They work side by side, each in
+  its own file.
 - **Runs on its own.** You do not sit and watch it. It keeps going until it has made exactly the
   number of accounts you asked for.
 - **Gets past the limit on its own.** Each service only allows a few new accounts per network per
@@ -64,8 +57,8 @@ paste the whole block into 9router's **Bulk Add** field. It pulls the key out of
 - **Nothing opens on your screen.** The browser runs invisibly the whole time.
 - **Never gives up on the first refusal.** If a sign-up is refused, it retries with another
   installed browser, still invisibly.
-- **Everything is free.** It uses free throwaway email services for the addresses and Cloudflare's
-  free WARP for a fresh network. Thanks to them, this costs nothing.
+- **Everything is free.** It uses free throwaway email services for the addresses and a free
+  tunnel service for a fresh network. Thanks to them, this costs nothing.
 
 A log of every run is written next to the key files, in a `runs` folder.
 
